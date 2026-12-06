@@ -41,6 +41,11 @@ function validate(text: string): void {
   if (!/wi-?fi|router/i.test(text)) {
     throw new Error("entry must roast the Wi-Fi");
   }
+  // One breath: a single sentence, no double spaces, so the line reads
+  // aloud without a stumble and the punch lands in one beat.
+  if (!/^[^.!?]+[.]$/.test(text) || / {2,}/.test(text)) {
+    throw new Error("entry must be one sentence in one breath");
+  }
   if (!/full bars/i.test(text) || !/unmute/i.test(text) || !/dies/i.test(text)) {
     throw new Error("entry must carry the betrayal: bars lie, unmute, dropout");
   }
@@ -53,6 +58,7 @@ function selfTest(): void {
     "My printer is slow and I hate it.",
     "My Wi-Fi is bad.\nReally bad.",
     " My Wi-Fi shows full bars and dies.",
+    "My Wi-Fi shows full bars. Then it dies on unmute.",
     `My Wi-Fi ${"is very ".repeat(30)}bad.`,
   ];
   for (const bad of invalid) {
